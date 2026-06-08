@@ -1,0 +1,286 @@
+# Coding Agent D
+
+A terminal CLI multi-agent coding system that operates on the current directory using LangGraph and LangChain for intelligent code analysis, planning, and modification.
+
+## Overview
+
+Coding Agent D is a sophisticated multi-agent system designed to understand, analyze, and modify codebases through intelligent collaboration between specialized agents. The system uses LangGraph for orchestrating agent workflows and supports both coding and documentation generation tasks.
+
+## Features
+
+- **Multi-Agent Architecture**: Specialized agents for analysis, planning, coding, and review
+- **LangGraph Orchestration**: State-based workflow management for agent coordination
+- **In-Place Code Editing**: Direct modification of files in your project directory
+- **MCP Integration**: Model Context Protocol support for enhanced repository understanding
+- **Observability**: Built-in tracing and logging with OpenTelemetry support
+- **Terminal CLI Interface**: Easy-to-use command-line interface
+- **Multiple LLM Support**: Integration with Anthropic and other language models
+
+## Installation
+
+### Prerequisites
+
+- Python 3.11 or higher
+- pip package manager
+
+### Install from Source
+
+```bash
+# Clone the repository
+git clone [your-repo-url]
+cd coding-agent-d
+
+# Install in development mode
+pip install -e .
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+## Usage
+
+### Basic Usage
+
+```bash
+# Run the coding agent on current directory
+coding-agent-D
+
+# Or with specific commands
+coding-agent-D --help
+```
+
+### Configuration
+
+The system uses environment variables and configuration files for setup:
+
+- **LLM Configuration**: Set up your Anthropic API keys and model preferences
+- **Tracing**: Configure OpenTelemetry for observability
+- **MCP Settings**: Configure Model Context Protocol adapters
+
+## Architecture
+
+### Core Components
+
+#### Multi-Agent System (`cad_agents/`)
+
+**Coding Agents** (`cad_agents/coding/`)
+- **Supervisor**: Orchestrates the overall coding workflow
+- **Analyst**: Analyzes repository structure and patterns
+- **Planner**: Creates execution plans for coding tasks
+- **Coder**: Implements code changes
+- **Reviewer**: Reviews and validates code modifications
+- **Synthesizer**: Combines and refines agent outputs
+- **Stack Analyzer**: Understands technology stack and dependencies
+
+**Documentation Agents** (`cad_agents/docs/`)
+- **Fetchers**: Retrieves and processes documentation
+- **Graph**: Manages documentation workflow
+- **Runner**: Executes documentation generation tasks
+
+#### Shared Infrastructure (`cad_agents/shared/`)
+- **Contracts**: Defines interfaces and data structures
+- **Event Bus**: Handles inter-agent communication
+- **LLM**: Language model integration and management
+- **Memory**: Persistent state and context management
+- **Payload**: Data structures for agent communication
+- **Tools**: Utility functions and helpers
+
+#### Configuration (`cad_config/`)
+- Environment-based configuration management
+- LLM provider settings
+- Tracing and observability configuration
+
+#### Services (`cad_services/`)
+- External service integrations
+- API clients and adapters
+
+### Technology Stack
+
+- **LangGraph**: Agent workflow orchestration
+- **LangChain**: LLM integration and tooling
+- **Anthropic**: Primary LLM provider
+- **MCP (Model Context Protocol)**: Enhanced context understanding
+- **OpenTelemetry**: Observability and tracing
+- **Pydantic**: Data validation and settings management
+- **Click**: CLI framework
+- **HTTPX**: HTTP client for API calls
+
+## Development
+
+### Project Structure
+
+```
+coding-agent-d/
+├── coding_agent_d/          # Main CLI application
+├── cad_agents/              # Multi-agent system
+│   ├── coding/             # Coding-specific agents
+│   ├── docs/               # Documentation agents
+│   └── shared/             # Shared infrastructure
+├── cad_config/             # Configuration management
+├── cad_services/           # External services
+└── pyproject.toml          # Project configuration
+```
+
+### Setting up Development Environment
+
+```bash
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install in development mode
+pip install -e .
+
+# Install development dependencies
+pip install pytest black flake8 mypy
+```
+
+### Running Tests
+
+```bash
+# Run tests (when test suite is available)
+pytest
+
+# Run with coverage
+pytest --cov=coding_agent_d
+```
+
+### Code Quality
+
+```bash
+# Format code
+black .
+
+# Lint code
+flake8 .
+
+# Type checking
+mypy .
+```
+
+## Configuration
+
+### Environment Variables
+
+Set up the following environment variables:
+
+```bash
+# Anthropic API
+export ANTHROPIC_API_KEY="your-api-key"
+
+# LangSmith (optional, for tracing)
+export LANGSMITH_API_KEY="your-langsmith-key"
+export LANGSMITH_PROJECT="coding-agent-d"
+
+# OpenTelemetry (optional)
+export OTEL_EXPORTER_OTLP_ENDPOINT="your-otlp-endpoint"
+```
+
+### Configuration Files
+
+The system supports configuration through:
+- Environment variables
+- Configuration files in `cad_config/`
+- Runtime settings via Pydantic Settings
+
+## Agent Workflows
+
+### Coding Workflow
+
+1. **Analysis**: Repository structure and codebase analysis
+2. **Planning**: Task decomposition and execution planning
+3. **Implementation**: Code generation and modification
+4. **Review**: Code quality and correctness validation
+5. **Synthesis**: Integration and finalization
+
+### Documentation Workflow
+
+1. **Fetching**: Gather existing documentation and code
+2. **Analysis**: Understand project structure and purpose
+3. **Generation**: Create comprehensive documentation
+4. **Review**: Validate and refine documentation
+
+## API Reference
+
+### Core Classes
+
+```python
+from cad_agents.shared.contracts import AgentState, TaskResult
+from cad_agents.coding.supervisor import CodingSupervisor
+from cad_agents.shared.llm import LLMManager
+
+# Initialize the system
+supervisor = CodingSupervisor()
+result = supervisor.execute_task(task_description)
+```
+
+### Agent Communication
+
+Agents communicate through:
+- **State Objects**: Shared state managed by LangGraph
+- **Event Bus**: Asynchronous event-driven communication
+- **Payload System**: Structured data exchange
+
+## Observability
+
+The system includes comprehensive observability features:
+
+- **OpenTelemetry Integration**: Distributed tracing
+- **LangSmith Support**: LLM call tracking and debugging
+- **Structured Logging**: Detailed operation logs
+- **Performance Metrics**: Agent execution timing and success rates
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Make your changes following the coding standards
+4. Add tests for new functionality
+5. Commit your changes (`git commit -m 'Add amazing feature'`)
+6. Push to the branch (`git push origin feature/amazing-feature`)
+7. Open a Pull Request
+
+### Development Guidelines
+
+- Follow PEP 8 style guidelines
+- Use type hints throughout the codebase
+- Write comprehensive tests for new features
+- Update documentation for API changes
+- Ensure compatibility with Python 3.11+
+
+## License
+
+[Specify your license here]
+
+## Support
+
+- **Issues**: Report bugs and request features via GitHub Issues
+- **Documentation**: Refer to the code documentation and examples
+- **Community**: [Add community links if applicable]
+
+## Roadmap
+
+- [ ] Enhanced agent specialization
+- [ ] Additional LLM provider support
+- [ ] Web interface for agent monitoring
+- [ ] Plugin system for custom agents
+- [ ] Integration with popular IDEs
+
+---
+
+**Version**: 0.1.0  
+**Python Compatibility**: 3.11+  
+**Last Updated**: [Current Date]
+
+## Changelog
+
+### Version 0.1.0
+- Initial release
+- Multi-agent coding system implementation
+- LangGraph workflow orchestration
+- MCP integration
+- OpenTelemetry observability
+- Terminal CLI interface
